@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume Maker & Analyzer</title>
+    <style>
+        body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1434;color:#eef2ff}
+        .page{max-width:960px;margin:36px auto;padding:24px}
+        .card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,0.25)}
+        h1{margin:0 0 18px;font-size:32px}
+        p{margin:0 0 18px;line-height:1.65;color:#cbd5e1}
+        textarea{width:100%;min-height:260px;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:rgba(15,23,42,0.95);color:#f8fafc;font-size:15px;resize:vertical}
+        button{border:none;border-radius:14px;padding:14px 22px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+        .result{margin-top:22px;padding:20px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)}
+        .result h2{margin-top:0}
+        pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,monaco,monospace;background:rgba(15,23,42,0.9);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.08);color:#e2e8f0;overflow-x:auto}
+        .note{color:#94a3b8;margin-bottom:18px}
+        .top-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+        .top-nav a{color:#a5b4fc;text-decoration:none;margin-top:8px}
+        @media(max-width:720px){.top-nav{flex-direction:column;align-items:flex-start}}    
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="top-nav">
+            <div>
+                <h1>Resume Maker & Analyzer</h1>
+                <p>Paste your resume below and generate an ATS-friendly version with suggested improvements.</p>
+            </div>
+            <a href="/login/dashboard/">← Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+            <form method="post">
+                {% csrf_token %}
+                <label for="resume_text" class="note">Resume Analyzer Input:</label>
+                <textarea id="resume_text" name="resume_text" placeholder="Paste your resume content here...">{{ resume_text|default:'' }}</textarea>
+                <button type="submit">Analyze & Improve Resume</button>
+            </form>
+
+            {% if analysis %}
+            <div class="result">
+                <h2>Analysis & Improvements</h2>
+                <p>{{ analysis }}</p>
+            </div>
+            {% endif %}
+
+            {% if mistakes %}
+            <div class="result">
+                <h2>Detected Mistakes</h2>
+                <ul>
+                    {% for issue in mistakes %}
+                    <li>{{ issue }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if improved_resume %}
+            <div class="result">
+                <h2>ATS-Friendly Resume Output</h2>
+                <pre>{{ improved_resume }}</pre>
+            </div>
+            {% endif %}
+
+            {% if resume_text and not improved_resume %}
+            <div class="result">
+                <p>No resume text was found. Please paste your resume and submit again.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Job Portal - Profile</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: linear-gradient(135deg, #071230 0%, #0b2a66 55%, #103b87 100%);
+            color: #eef2ff;
+        }
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .brand .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #07203a;
+        }
+        .nav-links a {
+            color: #dbeafe;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600;
+        }
+        .content {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 28px 60px rgba(0,0,0,0.18);
+        }
+        .content h1 {
+            margin-top: 0;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+        .content p {
+            color: #cbd5e1;
+            line-height: 1.75;
+        }
+        .profile-grid {
+            display: grid;
+            gap: 24px;
+            margin-top: 28px;
+        }
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+            color: #eef2ff;
+            font-size: 1rem;
+        }
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .hint {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-top: 6px;
+        }
+        .profile-image {
+            width: 100%;
+            min-height: 220px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px dashed rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 26px;
+        }
+        .button {
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        .button.secondary {
+            background: rgba(255,255,255,0.08);
+            color: #dbeafe;
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #d1fae5;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+        @media (max-width: 800px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="top-bar">
+            <div class="brand">
+                <div class="logo">AI</div>
+                <div>AI Job Portal</div>
+            </div>
+            <div class="nav-links">
+                <a href="/login/dashboard/">Dashboard</a>
+                <a href="/login/">Sign out</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>Build your profile to get better AI job and internship matches.</h1>
+            <p>Share the key details that help employers and our recommendation engine understand your experience, education, and online presence.</p>
+
+            {% if profile_saved %}
+            <div class="success">
+                <strong>Profile saved!</strong> Your details are now ready to improve job and internship recommendations.
+            </div>
+            {% endif %}
+
+            <div class="profile-grid">
+                <div class="card">
+                    <h2>Profile details</h2>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div>
+                                <label for="full_name">Full name</label>
+                                <input id="full_name" name="full_name" type="text" placeholder="e.g. Anonymouse Singh" />
+                            </div>
+                            <div>
+                                <label for="headline">Headline</label>
+                                <input id="headline" name="headline" type="text" placeholder="e.g. AI intern / Data science enthusiast" />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="location">Location</label>
+                                <input id="location" name="location" type="text" placeholder="e.g. Bengaluru, India" />
+                            </div>
+                            <div>
+                                <label for="experience_level">Experience level</label>
+                                <input id="experience_level" name="experience_level" type="text" placeholder="e.g. Student, Early-career, 2+ years" />
+                            </div>
+                        </div>
+
+                        <div class="form-row full">
+                            <label for="education">Education / current program</label>
+                            <input id="education" name="education" type="text" placeholder="e.g. B.Tech in Computer Science, IIT" />
+                        </div>
+
+                        <div class="form-row full">
+                            <label for="skills">Top skills</label>
+                            <input id="skills" name="skills" type="text" placeholder="e.g. Python, ML, Data analysis, CV" />
+                            <p class="hint">Separate skills with commas for clear matching.</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="linkedin">LinkedIn profile</label>
+                                <input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/yourname" />
+                            </div>
+                            <div>
+                                <label for="github">GitHub profile</label>
+                                <input id="github" name="github" type="url" placeholder="https://github.com/yourname" />
+                            </div>
+                        </div>
+
+                        <div class="form-row full">
+                            <label for="summary">Summary</label>
+                            <textarea id="summary" name="summary" placeholder="Write a quick summary of your strengths, goals, or the roles you are targeting."></textarea>
+                        </div>
+
+                        <div class="form-row full">
+                            <button type="submit" class="button">Save profile</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Profile picture</h2>
+                    <div class="profile-image">
+                        Upload a photo later in a real app. For this demo, just save your profile details and continue to the dashboard.
+                    </div>
+                    <p class="hint" style="margin-top:18px;">A profile photo helps recruiters recognize you faster and improves credibility for internships and jobs.</p>
+
+                    <h2 style="margin-top:32px;">Why these details matter</h2>
+                    <p style="margin-bottom:10px;">This information helps the portal suggest roles, internships, and interview tips tailored to your background.</p>
+                    <ul style="color:#cbd5e1;line-height:1.8; padding-left:18px; margin:0;">
+                        <li>Full name and headline make your profile discoverable.</li>
+                        <li>Location and experience filter opportunities that match your preference.</li>
+                        <li>LinkedIn and GitHub show recruiters your work and network.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

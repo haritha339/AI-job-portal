@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Job Portal - Apply</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: linear-gradient(135deg, #071230 0%, #0b2a66 55%, #103b87 100%);
+            color: #eef2ff;
+        }
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .brand .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            display: grid;
+            place-items: center;
+            color: #07203a;
+            font-weight: 800;
+        }
+        .nav-links a {
+            color: #dbeafe;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600;
+        }
+        .content {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .heading {
+            margin: 0 0 18px;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+        .summary {
+            color: #cbd5e1;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+        .job-headline {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+        .job-block {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 24px;
+        }
+        .job-block h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 0;
+        }
+        .tag {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.18);
+            color: #bfdbfe;
+            font-size: 0.9rem;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: minmax(180px, 260px) 1fr;
+            gap: 28px;
+        }
+        .section {
+            margin-bottom: 24px;
+        }
+        .section h3 {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+        }
+        .section p,
+        .section li {
+            color: #cbd5e1;
+            line-height: 1.75;
+        }
+        .section ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        .info-row {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .info-label {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+        .info-value {
+            color: #eef2ff;
+            font-weight: 700;
+        }
+        .apply-panel {
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            border-radius: 20px;
+            padding: 24px;
+        }
+        .apply-panel h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .apply-panel .button {
+            display: inline-flex;
+            padding: 14px 24px;
+            border-radius: 999px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .apply-panel .button.secondary {
+            background: rgba(255,255,255,0.08);
+            color: #dbeafe;
+            margin-top: 10px;
+        }
+        .note {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 20px;
+        }
+        .fallback {
+            padding: 28px;
+            text-align: center;
+            color: #f8c9c0;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 880px) {
+            .job-headline,
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                width: 100%;
+                display: flex;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="top-bar">
+            <div class="brand">
+                <div class="logo">AI</div>
+                <div>AI Job Portal</div>
+            </div>
+            <div class="nav-links">
+                <a href="/login/dashboard/">Back to dashboard</a>
+                <a href="/login/profile/">Edit profile</a>
+            </div>
+        </div>
+
+        <div class="content">
+            {% if job %}
+            <div class="heading">Apply for {{ job.title }} at {{ job.company }}</div>
+            <p class="summary">Review the full opportunity details below, including eligibility, requirements, location, hours, and compensation.</p>
+
+            <div class="job-headline">
+                <div class="job-block">
+                    <h2>{{ job.title }}</h2>
+                    <div class="tags">
+                        <span class="tag">{{ job.role_type }}</span>
+                        <span class="tag">{{ job.employment }}</span>
+                        <span class="tag">{{ job.location }}</span>
+                    </div>
+                    <p style="margin:18px 0 0; color:#cbd5e1;">Posted {{ job.posted }}.</p>
+                </div>
+                <div class="apply-panel">
+                    <h3>Application details</h3>
+                    <div class="info-row">
+                        <div class="info-label">Employment</div>
+                        <div class="info-value">{{ job.employment }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Stipend</div>
+                        <div class="info-value">{{ job.stipend }}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Hours</div>
+                        <div class="info-value">{{ job.working_hours }}</div>
+                    </div>
+                    <a href="/login/profile/" class="button">Continue with profile</a>
+                    <div class="note">Complete your profile before applying to improve matched recommendations.</div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="job-block">
+                    <div class="section">
+                        <h3>About this role</h3>
+                        <p>{{ job.details }}</p>
+                    </div>
+                    <div class="section">
+                        <h3>Eligibility</h3>
+                        <p>{{ job.eligibility }}</p>
+                    </div>
+                    <div class="section">
+                        <h3>Requirements</h3>
+                        <ul>
+                            {% for item in job.requirements %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-block">
+                    <div class="section">
+                        <h3>Key highlights</h3>
+                        <ul>
+                            <li><strong>Company:</strong> {{ job.company }}</li>
+                            <li><strong>Location:</strong> {{ job.location }}</li>
+                            <li><strong>Working hours:</strong> {{ job.working_hours }}</li>
+                            <li><strong>Status:</strong> {{ job.employment }}</li>
+                            <li><strong>Stipend / salary:</strong> {{ job.stipend }}</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <h3>Perks</h3>
+                        <ul>
+                            {% for perk in job.perks %}
+                            <li>{{ perk }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="fallback">
+                Sorry, we could not find that job or internship. Please return to the dashboard and choose another opportunity.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

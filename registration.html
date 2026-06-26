@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Job Portal - Register</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(99, 102, 241, 0.4), transparent 20%),
+                        linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
+            color: #f8fafc;
+        }
+        .card {
+            width: min(100%, 520px);
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 24px;
+            padding: 38px 38px 30px;
+            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(12px);
+        }
+        .card h1 {
+            margin: 0 0 10px;
+            font-size: 2.4rem;
+            letter-spacing: -0.04em;
+        }
+        .card p.subtitle {
+            margin: 0 0 26px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .card input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+            font-size: 1rem;
+        }
+        .card input::placeholder {
+            color: rgba(226, 232, 240, 0.6);
+        }
+        .card button {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 14px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .card button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        .notice {
+            margin: 28px 0 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .notice a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .footer {
+            margin-top: 24px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Create your account</h1>
+        <p class="subtitle">Register to start applying for AI jobs and manage your candidate profile.</p>
+        <form method="post" action="">
+            {% csrf_token %}
+            {% if error %}
+                <p style="color: #fecaca; text-align: center; margin-bottom: 12px;">{{ error }}</p>
+            {% endif %}
+            <label for="fullname">Full Name</label>
+            <input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required />
+
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" required />
+
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="Choose a username" required />
+
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="13" placeholder="Enter your age" required />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Create a password" required />
+
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" name="confirm_password" type="password" placeholder="Re-enter your password" required />
+
+            <button type="submit">Register now</button>
+        </form>
+        <p class="notice">Already have an account? <a href="/login/">Login here</a></p>
+        <p class="footer">AI Job Portal • Secure account creation for recruiters and candidates.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Job Portal - Dashboard</title>
+    <style>
+        :root{--bg1:#0f172a;--accent:#2563eb;--card:#0f172a99;--muted:#94a3b8}
+        body{margin:0;font-family:Inter,Segoe UI,Arial, sans-serif;background:linear-gradient(135deg,#071230 0%,#0b2a66 50%,#103b87 100%);color:#eef2ff}
+        .container{max-width:1200px;margin:36px auto;padding:0 20px;display:grid;grid-template-columns:1fr 320px;gap:28px}
+        header.site-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+        .brand{display:flex;align-items:center;gap:12px}
+        .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:800;color:#07203a}
+        .search{flex:1;margin:0 24px}
+        .search input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:inherit}
+        .nav-actions a{color:#e6eefc;text-decoration:none;margin-left:12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.03)}
+
+        /* Main column */
+        .feed{display:flex;flex-direction:column;gap:18px}
+        .filters{display:flex;gap:10px;margin-bottom:8px}
+        .filter{padding:8px 12px;border-radius:18px;background:rgba(255,255,255,0.03);font-size:14px;color:var(--muted)}
+
+        .job-card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);display:grid;grid-template-columns:1fr auto;gap:12px}
+        .job-card h3{margin:0;font-size:18px}
+        .company{color:var(--muted);font-size:14px;margin-top:6px}
+        .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+        .tag{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:999px;font-size:13px;color:#cfe4ff}
+        .apply{align-self:start}
+        .apply a{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+        /* Sidebar */
+        .sidebar{position:relative}
+        .profile-card{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);margin-bottom:18px}
+        .profile-card h4{margin:0 0 8px}
+        .rec-list{background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+        .rec-list a{color:#cfe4ff;text-decoration:none;display:block;padding:8px 0}
+
+        .chat-widget{grid-column:1/-1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:22px;margin-bottom:22px}
+        .chat-header{font-size:20px;font-weight:700;margin-bottom:14px;color:#dbeafe}
+        .chat-body{max-height:280px;overflow-y:auto;padding:14px;background:rgba(15,23,42,0.9);border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px}
+        .chat-line{margin-bottom:12px;line-height:1.6}
+        .chat-line.user{color:#bfdbfe}
+        .chat-line.bot{color:#e2e8f0}
+        .chat-line strong{display:inline-block;width:70px}
+        .chat-form{display:flex;gap:10px}
+        .chat-form input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#eef2ff}
+        .chat-form button{padding:12px 18px;border:none;border-radius:14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+
+        footer{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:28px}
+
+        @media(max-width:900px){.container{grid-template-columns:1fr}.search{order:3}.nav-actions{display:none}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <div class="brand">
+                <div class="logo">AI</div>
+                <div>
+                    <div style="font-weight:700">AI Job Portal</div>
+                    <div style="font-size:12px;color:var(--muted)">Find roles, grow your career</div>
+                </div>
+            </div>
+
+            <div class="search">
+                <form method="get" action="">
+                    <input name="q" placeholder="Search jobs, titles, or companies" />
+                </form>
+            </div>
+
+            <div class="nav-actions">
+                <a href="/login/certifications/" style="background:rgba(37,99,235,0.2);color:#dbeafe;">Top free certifications</a>
+                <a href="/login/resume/" style="background:rgba(16,185,129,0.2);color:#d4f5e6;">Resume Maker & Analyzer</a>
+            </div>
+        </header>
+
+        <section class="chat-widget">
+            <div class="chat-header">Job Search AI Assistant</div>
+            <div class="chat-body">
+                {% if chat_history %}
+                    {% for entry in chat_history %}
+                        <div class="chat-line {{ entry.sender }}">
+                            <strong>{{ entry.sender|title }}:</strong> {{ entry.message }}
+                            {% if entry.suggestions %}
+                                <div class="chat-suggestions" style="margin-top:8px">
+                                    <ul style="margin:6px 0 0;padding-left:18px">
+                                        {% for job in entry.suggestions %}
+                                            <li>
+                                                <a href="{{ job.link }}" {% if job.external %}target="_blank" rel="noopener"{% endif %} style="color:#a5d8ff;text-decoration:none">
+                                                    {{ job.title }} — {{ job.company }} ({{ job.location }})
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="chat-line bot"><strong>Bot:</strong> Hi there! Ask me to find jobs, suggest roles, or help plan your next application.</div>
+                {% endif %}
+            </div>
+            <form method="post" class="chat-form">
+                {% csrf_token %}
+                <input type="text" name="chat_message" placeholder="Ask the AI assistant about jobs..." autocomplete="off" />
+                <button type="submit">Send</button>
+                <button type="submit" name="action" value="clear_chat" style="background:#ef4444;">Clear</button>
+            </form>
+        </section>
+
+        <main class="feed">
+            <div class="filters">
+                <div class="filter">Remote</div>
+                <div class="filter">Full-time</div>
+                <div class="filter">Entry level</div>
+                <div class="filter">Data Science</div>
+            </div>
+
+
+            {% for job in jobs %}
+            <article class="job-card">
+                <div>
+                    <h3>{{ job.title }}</h3>
+                    <div class="company">{{ job.company }} • {{ job.location }} • <small style="color:var(--muted)">{{ job.posted }}</small></div>
+                    <p style="margin-top:10px;color:#dbeafe">{{ job.summary }}</p>
+                    <div class="tags">
+                        {% for t in job.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+                    </div>
+                </div>
+                <div class="apply">
+                    {% if job.apply_url %}
+                    <a href="{{ job.apply_url }}" target="_blank" rel="noopener">Apply</a>
+                    {% else %}
+                    <a href="/login/apply/{{ job.slug }}/">Apply</a>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+
+        </main>
+
+        <aside class="sidebar">
+            <div class="profile-card">
+                <h4>Your profile</h4>
+                <p style="color:var(--muted)">Complete your profile to get better recommendations.</p>
+                <p style="margin-top:12px"><a href="/login/profile/" style="background:var(--accent);padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none">Complete profile</a></p>
+            </div>
+
+            <div class="rec-list">
+                <h4 style="margin:0 0 8px">Recommendations</h4>
+                {% for r in recommendations %}
+                <a href="{{ r.link }}">{{ r.text }}</a>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <footer>© {{ now|default:"" }} AI Job Portal — Inspired by LinkedIn • Indeed • Unstop</footer>
+    </div>
+</body>
+</html>
